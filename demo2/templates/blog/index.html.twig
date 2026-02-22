@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<section class='articles'>
+<button type="button" class="btn btn-info">Créer Article</button>
+{% for article in articles %}
+<article>
+<h2>{{article.title}} </h2>
+<div class="metadata">Edité le {{article.createdAt | date("m/d/Y")}}
+à {{article.createdAt | date("h:i")}}</div>
+
+<div class="content">
+<img src="{{article.image}}" alt="">
+{{article.content | raw }}
+<a href="{{ path('blog_show', {id: article.id}) }}" class="btn btn-primary">Lire la suite</a>
+<button type="button" class="btn btn-success">Modifier</button>
+<button type="button" class="btn btn-danger">Supprimer</button>
+</div>
+</article>
+{% endfor %}
+</section>
+{% endblock %}
